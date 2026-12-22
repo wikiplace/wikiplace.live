@@ -10,8 +10,10 @@ const PLAYABLE = ["/", "/embed"];
 /** The first moment the museum has, from Wplace Daily Archives. */
 const ARCHIVE_START = Date.parse("2025-08-09T22:00Z");
 const DAY_MS = 86_400_000;
-/** The keys of a museum link that say when it plays, how fast, and over which map. */
-const PLAYBACK = ["t", "end", "span", "speed", "duration", "street"];
+/** The keys of a museum link that hold for any dates: how long it plays, and whether over the street map. */
+const ANY_DATES = ["duration", "street"];
+/** Those that say when it plays, and at what speed, which suits only the time it was picked for. */
+const OWN_DATES = ["t", "end", "span", "speed"];
 /**
  * How large a map a link's zoom was chosen on, in CSS pixels: a common browser window for the game and the museum, and
  * the size the museum gives its player on other sites.
@@ -52,7 +54,8 @@ function pageDates(started: unknown, finished: unknown): Pick<Timelapse, "playba
 
 /**
  * The timelapse of an artwork at `where`, from the page's `fields`: a museum link in `timelapse` says what to play, and
- * the page fills in the place or the dates it leaves out. `undefined` when there's nothing to play.
+ * the page fills in the place or the dates it leaves out. A link from the museum's map names one moment, which the
+ * page's dates replace too. `undefined` when there's nothing to play.
  */
 export function timelapseOf(where: Place, fields: ReadonlyMap<string, unknown>): Timelapse | undefined {
   const dates = pageDates(fields.get("started"), fields.get("finished"));
@@ -60,12 +63,14 @@ export function timelapseOf(where: Place, fields: ReadonlyMap<string, unknown>):
   if (!link) return dates && { place: where, seenOn: WINDOW, ...dates };
   const query = link.searchParams;
   const place = readPlace(query);
-  const playback = Object.fromEntries(PLAYBACK.flatMap((key) => (query.has(key) ? [[key, query.get(key)!]] : [])));
+  const named = (keys: readonly string[]) => Object.fromEntries(keys.flatMap((key) => (query.has(key) ? [[key, query.get(key)!]] : [])));
+  const ownDates = query.has("t") && (query.has("end") || query.has("span"));
+  const time = !ownDates && dates ? dates : { playback: named(OWN_DATES), ongoing: false };
   return {
     place: place ?? where,
     seenOn: place && link.pathname === "/embed" ? EMBED : WINDOW,
-    playback: query.has("t") ? playback : { ...playback, ...dates?.playback },
-    ongoing: !query.has("t") && dates?.ongoing === true,
+    playback: { ...named(ANY_DATES), ...time.playback },
+    ongoing: time.ongoing,
   };
 }
 

@@ -74,7 +74,14 @@ describe("an artwork's timelapse", () => {
     });
     // The museum leaves the time out of a link copied at its newest moment.
     assert.deepEqual(plays({ ...dates, timelapse: "https://www.wplace.museum/?lat=1&lng=2&zoom=13" }), { lat: "1", lng: "2", zoom: "13", t: "2026-09-01T00:00Z", end: "2026-09-15T00:00Z" });
+    // And its map names one moment, which alone would play only the day before it, at the speed somebody looked around.
+    const moment = "https://wplace.museum/?lat=1&lng=2&zoom=13&t=2026-09-10T12:00Z&speed=1d";
+    assert.deepEqual(plays({ ...dates, timelapse: moment }), { lat: "1", lng: "2", zoom: "13", t: "2026-09-01T00:00Z", end: "2026-09-15T00:00Z" });
+    assert.deepEqual(plays({ timelapse: moment }), { lat: "1", lng: "2", zoom: "13", speed: "1d", t: "2026-09-10T12:00Z" });
     assert.deepEqual(plays({ timelapse: "https://wplace.museum/?t=2026-10-01T00:00Z&span=3d" }), { ...view, t: "2026-10-01T00:00Z", span: "3d" });
+    assert.deepEqual(plays({ ...dates, timelapse: "https://wplace.museum/embed?lat=1&lng=2&zoom=13&duration=15s" }), {
+      lat: "1", lng: "2", zoom: "13", duration: "15s", t: "2026-09-01T00:00Z", end: "2026-09-15T00:00Z",
+    });
   });
 
   it("takes no other site's link for a timelapse, and nothing from a link ends up in the address unescaped", () => {
