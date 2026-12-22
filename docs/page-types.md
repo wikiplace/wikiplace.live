@@ -1,6 +1,8 @@
 # Page types
 
-Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from.
+Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from. A label or an order that differs is right in the page type itself.
+
+Until a plugin registers `wplace-location` ([#4](https://github.com/wikiplace/wikiplace.live/issues/4)), those fields are a `url` that holds a wplace.live link. The new kind reads the same link, so no page has to change.
 
 We say "page type", never "template": on Wplace, a template is the overlay image people paint from.
 
@@ -30,7 +32,7 @@ An in-game Wplace alliance.
 
 - `banner` (media), `avatar` (media), `territory` (media): a map of the area it holds
 - `hq` (wplace-location)
-- `countries`, `regions` (links → Location), `languages` (text)
+- `countries` (links → Location), giving the category "Alliances in <country>", `regions` (links → Location), `languages` (text)
 - `dedicated to` (text): what it paints or stands for
 - `leaders`, `moderators` (links → Painter)
 - `member count` (number), `counted on` (date)
@@ -47,13 +49,13 @@ A group that paints together outside the in-game alliance system: Discord server
 
 - `avatar` (media)
 - `platform` (choice: discord, twitch, youtube, reddit, other), `url` (url)
-- `countries` (links → Location), `languages` (text)
+- `countries` (links → Location), giving the category "Communities in <country>" or "Coalitions in <country>", `languages` (text)
 - `dedicated to` (text): what it paints or stands for
 - `leaders`, `moderators` (links → Painter), `size` (number)
 - `founded` (date)
 - `alliances` (links → Alliance)
 
-Generated lists: artworks (via `community`), members, and community events (via `participants`).
+Generated lists: artworks (via `community`), members, community events (via `participants`), and conflicts it fought in (via `belligerents`).
 
 ### Coalition (extends Community)
 
@@ -63,7 +65,7 @@ Several alliances that work together and each keep their own leaders. The test i
 - `former members` (links → Alliance)
 - `allies`, `rivals` (links → Alliance, Community or Coalition)
 
-Generated lists: member alliances (via `coalitions`), and conflicts it fought in (via `belligerents`).
+Generated lists: Community's, and member alliances (via `coalitions`).
 
 ## The map
 
