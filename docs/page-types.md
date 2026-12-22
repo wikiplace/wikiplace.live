@@ -45,8 +45,11 @@ Generated lists: artworks (via `alliance`, grouped by `status`), members (painte
 
 A group that paints together outside the in-game alliance system: Discord servers, streamer fanbases, subreddits.
 
+- `avatar` (media)
 - `platform` (choice: discord, twitch, youtube, reddit, other), `url` (url)
-- `leaders` (links → Painter), `size` (number), `languages` (text)
+- `countries` (links → Location), `languages` (text)
+- `dedicated to` (text): what it paints or stands for
+- `leaders`, `moderators` (links → Painter), `size` (number)
 - `founded` (date)
 - `alliances` (links → Alliance)
 
@@ -98,7 +101,7 @@ One artwork on the map.
 An event Wplace runs itself.
 
 - `image` (media), `where` (wplace-location), `canvas size` (text, such as 4000×4000)
-- `starts`, `ends` (date) **required**
+- `starts`, `ends` (date) **required**, `start time`, `end time` (text, such as 16:00 UTC)
 - `kind` (choice: competition, season, collaboration, maintenance, other)
 - `release` (link → Release): the update that brought it
 - `rewards` (text), `rules` (text)
