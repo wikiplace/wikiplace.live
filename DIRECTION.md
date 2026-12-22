@@ -14,9 +14,10 @@ Wikiplace (wikiplace.live) is the community wiki for Wplace: its artworks, allia
 - **Wikiplace is also the how-to-play wiki for Wplace**: Features, the full palette, release notes and tools. Notices are calm banners. Navboxes generate themselves from fields, so an alliance page lists its artworks without upkeep.
 - **An interactive map with timelapses** comes later as its own plugin. It renders archived map data that the community crowdsources through Caelestis, a scraper and an incremental archive. It adds a map callout and the Wplace location field kind.
 
-## Current state (November 2026)
+## Current state (December 2026)
 
 - The domain, the `wikiplace` GitHub org and this repository exist. The pixel-art logo is in `brand/`.
+- wikiplace.live serves a community MediaWiki hosted by Miraheze, open since 2026-11-15. On 2026-12-22 it had 73 articles, 239 files and 61 accounts, under CC BY-SA 4.0. How it moves to Svartz isn't decided yet.
 - Svartz 2.5.0 publishes the community-wiki packages from [mia-cx/svartz#338](https://github.com/mia-cx/svartz/issues/338): `@svartz/theme-wiki`, `@svartz/auth`, `@svartz/plugin-submissions`, `@svartz/plugin-moderation`, `@svartz/plugin-history` and `@svartz/plugin-annotations`.
 - Still open upstream in `mia-cx/svartz`: [mia-cx/svartz#405](https://github.com/mia-cx/svartz/issues/405) tracks small non-blocking gaps left after #338, and [mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360) covers page types, notices, wiki callouts, generated navboxes and R2 uploads.
 - No vault, site or deploy in this repository yet. The site is unblocked to start on Svartz 2.5.0.
