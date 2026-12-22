@@ -1,6 +1,6 @@
 # Page types
 
-Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from. A label or an order that differs is right in the page type itself.
+Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from. A label or an order that differs is right in the page type itself. So is a field's `hint`, the short line the editor shows with it: explain a field there, and what the type is for on its page.
 
 Until a plugin registers `wplace-location` ([#4](https://github.com/wikiplace/wikiplace.live/issues/4)), those fields are a `url` that holds a wplace.live link. The new kind reads the same link, so no page has to change.
 

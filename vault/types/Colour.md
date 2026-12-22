@@ -5,8 +5,8 @@ fields:
   hex: { kind: colour, label: Colour, required: true }
   index: { kind: number, label: Place in the palette }
   tier: { kind: choice, label: Free or premium, options: { free: green, premium: violet }, required: true }
-  price: { kind: number, label: Price in Droplets }
+  price: { kind: number, label: Price in Droplets, hint: "Only for premium colours" }
   introduced: { kind: link, to: release, label: Added in }
 ---
 
-Use this type for one colour of the Wplace palette. Only premium colours have a price.
+Use this type for one colour of the Wplace palette.

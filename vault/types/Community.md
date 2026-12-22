@@ -4,9 +4,9 @@ defines: community
 fields:
   avatar: { kind: media }
   platform: { kind: choice, options: [discord, twitch, youtube, reddit, other] }
-  url: { kind: url, label: Link }
+  url: { kind: url, label: Link, hint: "Where people join or find the group" }
   founded: { kind: date }
-  dedicated to: { kind: text }
+  dedicated to: { kind: text, hint: "What the group paints or stands for, in a few words" }
   languages: { kind: text }
   countries: { kind: links, to: location, category: "Communities in {value}" }
   leaders: { kind: links, to: painter, section: Members }
@@ -21,6 +21,3 @@ navboxes:
 ---
 
 Use this type for a group that paints together outside the game's alliances, such as a Discord server, a streamer's fans or a subreddit. If alliances join it instead of people, it is a [[types/Coalition|Coalition]].
-
-- **Link** is where people join or find the group.
-- **Dedicated to** is what the group paints or stands for, in a few words.
