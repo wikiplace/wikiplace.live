@@ -172,7 +172,7 @@ One Wplace update, from the official release notes.
 - `features` (links → Feature): what it added or changed
 - `colours` (links → Colour): colours it added
 - `events` (links → Official event)
-- `source` (url): the official announcement
+- `announcement` (url)
 
 ### Tool
 
@@ -180,7 +180,7 @@ A userscript, extension, overlay, bot or site made for Wplace.
 
 - `kind` (choice: userscript, extension, overlay, bot, website, app) **required**
 - `developers` (links → Painter or Community)
-- `platforms` (text), `url` (url), `source` (url), `licence` (text)
+- `platforms` (text), `url` (url), `source code` (url), `licence` (text)
 - `status` (choice: active, unmaintained, abandoned)
 - `flagged by wplace` (choice: no, yes, unknown): whether Wplace's anti-bot checks catch it
 - `released` (date), `version` (text)
