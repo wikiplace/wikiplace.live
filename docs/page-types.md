@@ -28,11 +28,15 @@ Generated lists: artworks with them in `artists`, tools they develop, and their 
 
 An in-game Wplace alliance.
 
-- `banner` (media), `avatar` (media)
+- `banner` (media), `avatar` (media), `territory` (media): a map of the area it holds
 - `hq` (wplace-location)
-- `leaders` (links → Painter)
+- `countries`, `regions` (links → Location), `languages` (text)
+- `dedicated to` (text): what it paints or stands for
+- `leaders`, `moderators` (links → Painter)
+- `member count` (number), `counted on` (date)
 - `founded` (date), `status` (choice: active, inactive, disbanded)
 - `communities` (links → Community): where it organises
+- `coalitions` (links → Coalition)
 - `allies`, `rivals` (links → Alliance)
 
 Generated lists: artworks (via `alliance`, grouped by `status`), members (painters via `alliances`), and conflicts it fought in (via `belligerents`).
@@ -48,13 +52,24 @@ A group that paints together outside the in-game alliance system: Discord server
 
 Generated lists: artworks (via `community`), members, and community events (via `participants`).
 
+### Coalition (extends Community)
+
+Several alliances that work together and each keep their own leaders. The test is who joins: people join a Community, alliances join a Coalition. The Miraheze wiki calls these factions. A Coalition inherits every Community field and appears in Community lists.
+
+- `territory` (media), `regions` (links → Location)
+- `former members` (links → Alliance)
+- `allies`, `rivals` (links → Alliance, Community or Coalition)
+
+Generated lists: member alliances (via `coalitions`), and conflicts it fought in (via `belligerents`).
+
 ## The map
 
 ### Location
 
-A place on the map: a country, region, city, landmark or stretch of ocean.
+A place on the map, from a country to one numbered Wplace region such as Matsue #8.
 
-- `kind` (choice: country, region, city, landmark, ocean, other) **required**
+- `kind` (choice: country, region, city, metro area, island, body of water, landmark, other) **required**
+- `wplace regions` (text): the numbered regions it covers, such as Paris #5
 - `part of` (link → Location)
 - `where` (wplace-location)
 - `flag` (media): for countries
@@ -73,6 +88,7 @@ One artwork on the map.
 - `status` (choice: in progress, maintained, griefed, lost, archived) **required**, giving the category "<status> artworks"
 - `started`, `finished` (date)
 - `restorations` (records: date, by → Alliance or Painter, note)
+- `timelapse` (url): a [Wplace Museum](https://wplace.museum) link, played on the page. Without one, the page plays the museum's archive at `where`, from `started` to `finished`
 - `event` (link → Official event or Community event)
 
 ## Things that happen
@@ -81,6 +97,7 @@ One artwork on the map.
 
 An event Wplace runs itself.
 
+- `image` (media), `where` (wplace-location), `canvas size` (text, such as 4000×4000)
 - `starts`, `ends` (date) **required**
 - `kind` (choice: competition, season, collaboration, maintenance, other)
 - `release` (link → Release): the update that brought it
@@ -105,7 +122,8 @@ Generated lists: artworks involved (via `event`).
 
 A fight over territory between alliances or communities. It inherits every Community event field and appears in Community event lists.
 
-- `belligerents` (records: side, alliances → Alliance, communities → Community, leaders → Painter)
+- `scale` (choice: war, operation, incident), `part of` (link → Conflict): an operation inside a longer war
+- `belligerents` (records: side, alliances → Alliance, communities → Community or Coalition, leaders → Painter)
 - `front` (links → Location)
 - `cause` (text)
 - `result` (choice: decisive, stalemate, ceasefire, ongoing), plus `victor` (text, the side's name)
@@ -133,6 +151,18 @@ One colour of the Wplace palette.
 - `tier` (choice: free, premium) **required**
 - `price` (number, in droplets): for premium colours
 - `introduced` (link → Release)
+
+### Cosmetic
+
+A frame, badge or other item that dresses up a player's profile.
+
+- `image` (media) **required**
+- `kind` (choice: frame, badge, other) **required**
+- `how to get` (choice: droplets, event, achievement), `rarity` (text)
+- `price` (number, in droplets)
+- `event` (link → Official event), `introduced` (link → Release)
+
+The Frames and Badges feature pages list every Cosmetic of their kind.
 
 ### Release
 
