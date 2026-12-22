@@ -8,8 +8,7 @@ fields:
   start time: { kind: text, hint: "With a time zone, such as 16:00 UTC" }
   ends: { kind: date, required: true }
   end time: { kind: text, hint: "With a time zone, such as 18:00 UTC" }
-  # A url until the wplace-location kind exists (wikiplace.live#4). That kind reads the same link, so pages keep theirs.
-  where: { kind: url, label: Wplace link, section: Details, hint: "Click a pixel of the event canvas in the game, press Share and copy the link" }
+  where: { kind: wplace-location, label: Wplace link, section: Details, hint: "Click a pixel of the event canvas in the game, press Share and copy the link" }
   canvas size: { kind: text, section: Details }
   rewards: { kind: text, section: Details, hint: "In one line. Explain the rest in the article" }
   rules: { kind: text, section: Details, hint: "In one line. Explain the rest in the article" }
