@@ -10,8 +10,7 @@ fields:
     required: true
   part of: { kind: link, to: location, hint: "The next bigger place, such as France for Paris" }
   wplace regions: { kind: text, hint: "The numbered regions the game shows, such as Paris #5" }
-  # A url until the wplace-location kind exists (wikiplace.live#4). That kind reads the same link, so pages keep theirs.
-  where: { kind: url, label: Wplace link, hint: "Click a pixel there in the game, press Share and copy the link" }
+  where: { kind: wplace-location, label: Wplace link, hint: "Click a pixel there in the game, press Share and copy the link" }
 navboxes:
   - { title: Places here, from: location, via: part of, groupBy: kind }
   - { title: Artworks, from: artwork, via: location, groupBy: status }

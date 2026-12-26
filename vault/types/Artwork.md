@@ -9,8 +9,7 @@ fields:
     required: true
     category: "{value} artworks"
     hint: How the artwork is doing now
-  # A url until the wplace-location kind exists (wikiplace.live#4). That kind reads the same link, so pages keep theirs.
-  where: { kind: url, label: Wplace link, required: true, hint: "Click a pixel of the artwork in the game, press Share and copy the link" }
+  where: { kind: wplace-location, timelapse: true, label: Wplace link, required: true, hint: "Click a pixel of the artwork in the game, press Share and copy the link" }
   location: { kind: link, to: location }
   artists: { kind: links, to: painter, section: Made by }
   alliance: { kind: link, to: alliance, section: Made by }

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "@svartz/config";
+import { wplace } from "./plugins/wplace/index.ts";
 
 /** wikiplace.live itself stays on Miraheze until the move, so this config only names staging. */
 const STAGING = "staging.wikiplace.live";
@@ -18,6 +19,7 @@ export default defineConfig({
         routes: { tags: "categories" },
         logo: { src: `data:image/png;base64,${logo}`, alt: "" },
       },
+      plugins: [wplace()],
       target: {
         type: "cloudflare-workers",
         name: "wikiplace-staging",

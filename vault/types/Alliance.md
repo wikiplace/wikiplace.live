@@ -13,8 +13,7 @@ fields:
   member count: { kind: number, label: Number of members, section: Members }
   counted on: { kind: date, section: Members, hint: "The day you looked up the number of members" }
   territory: { kind: media, label: Map of the territory, section: Territory }
-  # A url until the wplace-location kind exists (wikiplace.live#4). That kind reads the same link, so pages keep theirs.
-  hq: { kind: url, label: Wplace link to the HQ, section: Territory, hint: "Click a pixel of the HQ in the game, press Share and copy the link" }
+  hq: { kind: wplace-location, label: Wplace link to the HQ, section: Territory, hint: "Click a pixel of the HQ in the game, press Share and copy the link" }
   countries: { kind: links, to: location, category: "Alliances in {value}", section: Territory }
   regions: { kind: links, to: location, section: Territory }
   coalitions: { kind: links, to: coalition, section: Relations }

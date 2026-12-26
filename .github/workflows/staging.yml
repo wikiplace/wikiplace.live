@@ -29,6 +29,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npm test
       - if: github.ref != 'refs/heads/main'
         run: npm run build
       - if: github.ref == 'refs/heads/main'
