@@ -1,6 +1,8 @@
 # Page types
 
-Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from.
+Every Wikiplace article has a page type that decides its infobox, the fields the editor's form asks for, its categories and its generated lists. Page types are defined by the page-type pages in the vault's `types/` folder ([mia-cx/svartz#360](https://github.com/mia-cx/svartz/issues/360)). This file is the design they start from. A label or an order that differs is right in the page type itself. So is a field's `hint`, the short line the editor shows with it: explain a field there, and what the type is for on its page.
+
+Until a plugin registers `wplace-location` ([#4](https://github.com/wikiplace/wikiplace.live/issues/4)), those fields are a `url` that holds a wplace.live link. The new kind reads the same link, so no page has to change.
 
 We say "page type", never "template": on Wplace, a template is the overlay image people paint from.
 
@@ -30,7 +32,7 @@ An in-game Wplace alliance.
 
 - `banner` (media), `avatar` (media), `territory` (media): a map of the area it holds
 - `hq` (wplace-location)
-- `countries`, `regions` (links → Location), `languages` (text)
+- `countries` (links → Location), giving the category "Alliances in <country>", `regions` (links → Location), `languages` (text)
 - `dedicated to` (text): what it paints or stands for
 - `leaders`, `moderators` (links → Painter)
 - `member count` (number), `counted on` (date)
@@ -45,22 +47,25 @@ Generated lists: artworks (via `alliance`, grouped by `status`), members (painte
 
 A group that paints together outside the in-game alliance system: Discord servers, streamer fanbases, subreddits.
 
+- `avatar` (media)
 - `platform` (choice: discord, twitch, youtube, reddit, other), `url` (url)
-- `leaders` (links → Painter), `size` (number), `languages` (text)
+- `countries` (links → Location), giving the category "Communities in <country>" or "Coalitions in <country>", `languages` (text)
+- `dedicated to` (text): what it paints or stands for
+- `leaders`, `moderators` (links → Painter), `size` (number)
 - `founded` (date)
 - `alliances` (links → Alliance)
 
-Generated lists: artworks (via `community`), members, and community events (via `participants`).
+Generated lists: artworks (via `community`), members, community events (via `participants`), and conflicts it fought in (via `belligerents`).
 
 ### Coalition (extends Community)
 
-Several alliances that work together and each keep their own leaders. The test is who joins: people join a Community, alliances join a Coalition. The Miraheze wiki calls these factions. A Coalition inherits every Community field and appears in Community lists.
+Several alliances that work together and each keep their own leaders. The test is who joins: people join a Community, alliances join a Coalition. The Miraheze wiki calls these factions. A Coalition inherits every Community field except `alliances`, since its member alliances are a generated list. It appears in Community lists.
 
 - `territory` (media), `regions` (links → Location)
 - `former members` (links → Alliance)
 - `allies`, `rivals` (links → Alliance, Community or Coalition)
 
-Generated lists: member alliances (via `coalitions`), and conflicts it fought in (via `belligerents`).
+Generated lists: Community's, and member alliances (via `coalitions`).
 
 ## The map
 
@@ -85,7 +90,7 @@ One artwork on the map.
 - `size` (text, such as 120×80), `pixels` (number)
 - `alliance` (link → Alliance), `community` (link → Community), `artists` (links → Painter)
 - `motifs` (links → Motif)
-- `status` (choice: in progress, maintained, griefed, lost, archived) **required**, giving the category "<status> artworks"
+- `status` (choice: in progress, maintained, griefed, lost) **required**, giving the category "<status> artworks"
 - `started`, `finished` (date)
 - `restorations` (records: date, by → Alliance or Painter, note)
 - `timelapse` (url): a [Wplace Museum](https://wplace.museum) link, played on the page. Without one, the page plays the museum's archive at `where`, from `started` to `finished`
@@ -98,7 +103,7 @@ One artwork on the map.
 An event Wplace runs itself.
 
 - `image` (media), `where` (wplace-location), `canvas size` (text, such as 4000×4000)
-- `starts`, `ends` (date) **required**
+- `starts`, `ends` (date) **required**, `start time`, `end time` (text, such as 16:00 UTC)
 - `kind` (choice: competition, season, collaboration, maintenance, other)
 - `release` (link → Release): the update that brought it
 - `rewards` (text), `rules` (text)
@@ -120,14 +125,13 @@ Generated lists: artworks involved (via `event`).
 
 ### Conflict (extends Community event)
 
-A fight over territory between alliances or communities. It inherits every Community event field and appears in Community event lists.
+A fight over territory between alliances or communities. It inherits every Community event field except `outcome`, which `result` and `victor` replace. It appears in Community event lists.
 
 - `scale` (choice: war, operation, incident), `part of` (link → Conflict): an operation inside a longer war
-- `belligerents` (records: side, alliances → Alliance, communities → Community or Coalition, leaders → Painter)
+- `belligerents` (records: side, alliances → Alliance, communities → Community or Coalition, leaders → Painter, artworks lost → Artwork, artworks won → Artwork)
 - `front` (links → Location)
 - `cause` (text)
 - `result` (choice: decisive, stalemate, ceasefire, ongoing), plus `victor` (text, the side's name)
-- `artworks lost`, `artworks won` (links → Artwork)
 
 ## Wplace itself
 
@@ -172,7 +176,7 @@ One Wplace update, from the official release notes.
 - `features` (links → Feature): what it added or changed
 - `colours` (links → Colour): colours it added
 - `events` (links → Official event)
-- `source` (url): the official announcement
+- `announcement` (url)
 
 ### Tool
 
@@ -180,7 +184,7 @@ A userscript, extension, overlay, bot or site made for Wplace.
 
 - `kind` (choice: userscript, extension, overlay, bot, website, app) **required**
 - `developers` (links → Painter or Community)
-- `platforms` (text), `url` (url), `source` (url), `licence` (text)
+- `platforms` (text), `url` (url), `source code` (url), `licence` (text)
 - `status` (choice: active, unmaintained, abandoned)
 - `flagged by wplace` (choice: no, yes, unknown): whether Wplace's anti-bot checks catch it
 - `released` (date), `version` (text)
