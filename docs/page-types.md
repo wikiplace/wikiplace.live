@@ -59,7 +59,7 @@ Generated lists: artworks (via `community`), members, community events (via `par
 
 ### Coalition (extends Community)
 
-Several alliances that work together and each keep their own leaders. The test is who joins: people join a Community, alliances join a Coalition. The Miraheze wiki calls these factions. A Coalition inherits every Community field and appears in Community lists.
+Several alliances that work together and each keep their own leaders. The test is who joins: people join a Community, alliances join a Coalition. The Miraheze wiki calls these factions. A Coalition inherits every Community field except `alliances`, since its member alliances are a generated list. It appears in Community lists.
 
 - `territory` (media), `regions` (links → Location)
 - `former members` (links → Alliance)
@@ -90,7 +90,7 @@ One artwork on the map.
 - `size` (text, such as 120×80), `pixels` (number)
 - `alliance` (link → Alliance), `community` (link → Community), `artists` (links → Painter)
 - `motifs` (links → Motif)
-- `status` (choice: in progress, maintained, griefed, lost, archived) **required**, giving the category "<status> artworks"
+- `status` (choice: in progress, maintained, griefed, lost) **required**, giving the category "<status> artworks"
 - `started`, `finished` (date)
 - `restorations` (records: date, by → Alliance or Painter, note)
 - `timelapse` (url): a [Wplace Museum](https://wplace.museum) link, played on the page. Without one, the page plays the museum's archive at `where`, from `started` to `finished`
@@ -125,14 +125,13 @@ Generated lists: artworks involved (via `event`).
 
 ### Conflict (extends Community event)
 
-A fight over territory between alliances or communities. It inherits every Community event field and appears in Community event lists.
+A fight over territory between alliances or communities. It inherits every Community event field except `outcome`, which `result` and `victor` replace. It appears in Community event lists.
 
 - `scale` (choice: war, operation, incident), `part of` (link → Conflict): an operation inside a longer war
-- `belligerents` (records: side, alliances → Alliance, communities → Community or Coalition, leaders → Painter)
+- `belligerents` (records: side, alliances → Alliance, communities → Community or Coalition, leaders → Painter, artworks lost → Artwork, artworks won → Artwork)
 - `front` (links → Location)
 - `cause` (text)
 - `result` (choice: decisive, stalemate, ceasefire, ongoing), plus `victor` (text, the side's name)
-- `artworks lost`, `artworks won` (links → Artwork)
 
 ## Wplace itself
 
