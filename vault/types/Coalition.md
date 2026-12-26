@@ -3,6 +3,8 @@ title: Coalition
 defines: coalition
 extends: community
 fields:
+  # Each alliance names its coalitions, which fills the list of member alliances.
+  alliances: false
   countries: { category: "Coalitions in {value}" }
   regions: { kind: links, to: location }
   territory: { kind: media, label: Map of the territory }

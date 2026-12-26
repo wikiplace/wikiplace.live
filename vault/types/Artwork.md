@@ -5,7 +5,7 @@ fields:
   image: { kind: media, required: true }
   status:
     kind: choice
-    options: { in progress: blue, maintained: green, griefed: red, lost: neutral, archived: violet }
+    options: { in progress: blue, maintained: green, griefed: red, lost: neutral }
     required: true
     category: "{value} artworks"
     hint: How the artwork is doing now
